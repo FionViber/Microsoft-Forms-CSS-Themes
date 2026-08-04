@@ -18,14 +18,14 @@ https://fionviber.github.io/Microsoft-Forms-CSS-Themes/
 
 | Theme | Standalone HTML | 4K PNG |
 | --- | --- | --- |
-| Teal Gradient | [`html/teal-gradient.html`](html/teal-gradient.html) | [`images/teal-gradient.png`](images/teal-gradient.png) |
-| Lavender Blue | [`html/lavender-blue.html`](html/lavender-blue.html) | [`images/lavender-blue.png`](images/lavender-blue.png) |
-| Yellow Pink | [`html/yellow-pink.html`](html/yellow-pink.html) | [`images/yellow-pink.png`](images/yellow-pink.png) |
-| Purple Blue | [`html/purple-blue.html`](html/purple-blue.html) | [`images/purple-blue.png`](images/purple-blue.png) |
+| Gradient Blue-Green | [`html/gradient-blue-green.html`](html/gradient-blue-green.html) | [`images/gradient-blue-green.png`](images/gradient-blue-green.png) |
+| Gradient Purple Blue | [`html/gradient-purple-blue.html`](html/gradient-purple-blue.html) | [`images/gradient-purple-blue.png`](images/gradient-purple-blue.png) |
+| Gradient Yellow Pink | [`html/gradient-yellow-pink.html`](html/gradient-yellow-pink.html) | [`images/gradient-yellow-pink.png`](images/gradient-yellow-pink.png) |
+| Gradient Lavender Blue | [`html/gradient-lavender-blue.html`](html/gradient-lavender-blue.html) | [`images/gradient-lavender-blue.png`](images/gradient-lavender-blue.png) |
 
 ## CSS Parameters
 
-### Teal Gradient
+### Gradient Blue-Green
 
 ```css
 radial-gradient(at 12% 7%, hsla(156, 49%, 86%, 1) 0, transparent 50%),
@@ -35,17 +35,17 @@ radial-gradient(at 80% 90%, hsla(156, 49%, 86%, 1) 0, transparent 50%),
 hsla(156, 0%, 100%, 1)
 ```
 
-### Lavender Blue
+### Gradient Purple Blue
 
 ```css
-radial-gradient(at 91% 12%, hsla(211, 87%, 84%, 1) 0, transparent 50%),
-radial-gradient(at 9% 13%, hsla(185, 93%, 91%, 1) 0, transparent 50%),
-radial-gradient(at 91% 89%, hsla(185, 93%, 91%, 1) 0, transparent 50%),
-radial-gradient(at 9% 88%, hsla(239, 100%, 86%, 1) 0, transparent 50%),
-hsla(7, 0%, 100%, 1)
+radial-gradient(at 90% 13%, hsla(241, 100%, 88%, 1) 0, transparent 50%),
+radial-gradient(at 11% 88%, hsla(269, 100%, 90%, 1) 0, transparent 50%),
+radial-gradient(at 82% 82%, hsla(215, 100%, 95%, 1) 0, transparent 50%),
+radial-gradient(at 12% 7%, hsla(215, 100%, 95%, 1) 0, transparent 50%),
+hsla(0, 0%, 100%, 1)
 ```
 
-### Yellow Pink
+### Gradient Yellow Pink
 
 ```css
 radial-gradient(at 91% 12%, hsla(16, 77%, 81%, 1) 0, transparent 50%),
@@ -55,16 +55,16 @@ radial-gradient(at 9% 88%, hsla(44, 100%, 83%, 1) 0, transparent 50%),
 hsla(7, 0%, 100%, 1)
 ```
 
-The third Yellow Pink alpha value is preserved as captured.
+The third Gradient Yellow Pink alpha value is preserved as captured.
 
-### Purple Blue
+### Gradient Lavender Blue
 
 ```css
-radial-gradient(at 90% 13%, hsla(241, 100%, 88%, 1) 0, transparent 50%),
-radial-gradient(at 11% 88%, hsla(269, 100%, 90%, 1) 0, transparent 50%),
-radial-gradient(at 82% 82%, hsla(215, 100%, 95%, 1) 0, transparent 50%),
-radial-gradient(at 12% 7%, hsla(215, 100%, 95%, 1) 0, transparent 50%),
-hsla(0, 0%, 100%, 1)
+radial-gradient(at 91% 12%, hsla(211, 87%, 84%, 1) 0, transparent 50%),
+radial-gradient(at 9% 13%, hsla(185, 93%, 91%, 1) 0, transparent 50%),
+radial-gradient(at 91% 89%, hsla(185, 93%, 91%, 1) 0, transparent 50%),
+radial-gradient(at 9% 88%, hsla(239, 100%, 86%, 1) 0, transparent 50%),
+hsla(7, 0%, 100%, 1)
 ```
 
 ## Independence
