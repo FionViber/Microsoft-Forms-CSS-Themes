@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient Purple Blue Ambient Flow - MS Forms CSS Theme</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .ms-forms-ambient-flow {
+    --theme-base: hsla(0, 0%, 100%, 1);
+    --gradient-a:
+      radial-gradient(at 90% 13%, hsla(241, 100%, 88%, 1) 0, transparent 50%),
+      radial-gradient(at 11% 88%, hsla(269, 100%, 90%, 1) 0, transparent 50%),
+      radial-gradient(at 82% 82%, hsla(215, 100%, 95%, 1) 0, transparent 50%),
+      radial-gradient(at 12% 7%, hsla(215, 100%, 95%, 1) 0, transparent 50%),
+      hsla(0, 0%, 100%, 1);
+    --gradient-b:
+      radial-gradient(at 86% 16%, hsla(241, 100%, 84%, 1) 0, transparent 52%),
+      radial-gradient(at 15% 84%, hsla(268, 100%, 86%, 1) 0, transparent 52%),
+      radial-gradient(at 78% 78%, hsla(218, 100%, 91%, 1) 0, transparent 52%),
+      radial-gradient(at 15% 10%, hsla(218, 100%, 91%, 1) 0, transparent 52%),
+      hsla(0, 0%, 100%, 1);
+    --gradient-c:
+      radial-gradient(at 94% 10%, hsla(244, 100%, 91%, 1) 0, transparent 54%),
+      radial-gradient(at 8% 92%, hsla(269, 100%, 93%, 1) 0, transparent 54%),
+      radial-gradient(at 86% 86%, hsla(214, 100%, 96%, 1) 0, transparent 54%),
+      radial-gradient(at 8% 4%, hsla(214, 100%, 96%, 1) 0, transparent 54%),
+      hsla(0, 0%, 100%, 1);
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--theme-base);
+  }
+
+  .gradient-layer {
+    position: absolute;
+    inset: -22vmax;
+    transform-origin: 50% 50%;
+    will-change: opacity, transform;
+  }
+
+  .layer-a {
+    background: var(--gradient-a);
+    animation: ambient-flow-a 60s ease-in-out infinite;
+  }
+
+  .layer-b {
+    background: var(--gradient-b);
+    opacity: 0;
+    filter: saturate(1.08) brightness(1.02);
+    animation: ambient-flow-b 60s ease-in-out infinite;
+  }
+
+  .layer-c {
+    background: var(--gradient-c);
+    opacity: 0;
+    filter: blur(18px) saturate(1.04) brightness(1.01);
+    animation: ambient-flow-c 60s ease-in-out infinite;
+  }
+
+  @keyframes ambient-flow-a {
+    0% { opacity: 1; transform: translate3d(-6%, -4%, 0) scale(1.08) rotate(-4deg); }
+    33% { opacity: 0.92; transform: translate3d(5%, 3%, 0) scale(1.14) rotate(3deg); }
+    66% { opacity: 0.96; transform: translate3d(3%, -5%, 0) scale(1.1) rotate(6deg); }
+    100% { opacity: 1; transform: translate3d(-6%, -4%, 0) scale(1.08) rotate(-4deg); }
+  }
+
+  @keyframes ambient-flow-b {
+    0% { opacity: 0.08; transform: translate3d(6%, 5%, 0) scale(1.12) rotate(3deg); }
+    35% { opacity: 0.52; transform: translate3d(-5%, 4%, 0) scale(1.2) rotate(-6deg); }
+    70% { opacity: 0.3; transform: translate3d(-2%, -6%, 0) scale(1.16) rotate(7deg); }
+    100% { opacity: 0.08; transform: translate3d(6%, 5%, 0) scale(1.12) rotate(3deg); }
+  }
+
+  @keyframes ambient-flow-c {
+    0% { opacity: 0.16; transform: translate3d(-4%, 7%, 0) scale(1.16) rotate(5deg); }
+    40% { opacity: 0.38; transform: translate3d(7%, -3%, 0) scale(1.24) rotate(-7deg); }
+    75% { opacity: 0.24; transform: translate3d(-7%, -2%, 0) scale(1.18) rotate(4deg); }
+    100% { opacity: 0.16; transform: translate3d(-4%, 7%, 0) scale(1.16) rotate(5deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gradient-layer {
+      animation: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="ms-forms-ambient-flow" aria-hidden="true">
+  <span class="gradient-layer layer-a"></span>
+  <span class="gradient-layer layer-b"></span>
+  <span class="gradient-layer layer-c"></span>
+</div>
+</body>
+</html>

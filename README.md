@@ -1,8 +1,8 @@
 # MS Forms CSS Themes
 
-CSS-parameter recreations of four Microsoft Forms web background themes.
+CSS-parameter recreations of four Microsoft Forms background themes.
 
-This is the newer CSS-parameter recreation set. The gradients are rebuilt from observed page CSS parameters, not from Microsoft-published image files.
+The static files recreate the observed CSS gradient parameters. The animated files add a slow same-palette motion layer named Ambient Flow.
 
 Live page:
 https://fionviber.github.io/Microsoft-Forms-CSS-Themes/
@@ -12,18 +12,28 @@ https://fionviber.github.io/Microsoft-Forms-CSS-Themes/
 - Package timestamp: 2026-08-04 13:43:36 +08:00
 - Source package SHA-256: `819E07C469C7092044C13E089432EA596009070B1E15E68CCAE58A8B6AB695B5`
 - PNG size: 3840 x 2160
-- HTML output: scalable CSS gradient renderings
+- Static HTML: scalable CSS gradients
+- Animated HTML: standalone CSS-only Ambient Flow backgrounds
 
-## Files
+## Static Files
 
-| Theme | Standalone HTML | 4K PNG |
+| Theme | HTML | PNG |
 | --- | --- | --- |
 | Gradient Blue-Green | [`html/gradient-blue-green.html`](html/gradient-blue-green.html) | [`images/gradient-blue-green.png`](images/gradient-blue-green.png) |
 | Gradient Purple Blue | [`html/gradient-purple-blue.html`](html/gradient-purple-blue.html) | [`images/gradient-purple-blue.png`](images/gradient-purple-blue.png) |
 | Gradient Yellow Pink | [`html/gradient-yellow-pink.html`](html/gradient-yellow-pink.html) | [`images/gradient-yellow-pink.png`](images/gradient-yellow-pink.png) |
 | Gradient Lavender Blue | [`html/gradient-lavender-blue.html`](html/gradient-lavender-blue.html) | [`images/gradient-lavender-blue.png`](images/gradient-lavender-blue.png) |
 
-## CSS Parameters
+## Animated Files
+
+| Theme | Ambient Flow HTML |
+| --- | --- |
+| Gradient Blue-Green | [`html/gradient-blue-green-ambient-flow.html`](html/gradient-blue-green-ambient-flow.html) |
+| Gradient Purple Blue | [`html/gradient-purple-blue-ambient-flow.html`](html/gradient-purple-blue-ambient-flow.html) |
+| Gradient Yellow Pink | [`html/gradient-yellow-pink-ambient-flow.html`](html/gradient-yellow-pink-ambient-flow.html) |
+| Gradient Lavender Blue | [`html/gradient-lavender-blue-ambient-flow.html`](html/gradient-lavender-blue-ambient-flow.html) |
+
+## Static CSS Parameters
 
 ### Gradient Blue-Green
 
@@ -55,7 +65,7 @@ radial-gradient(at 9% 88%, hsla(44, 100%, 83%, 1) 0, transparent 50%),
 hsla(7, 0%, 100%, 1)
 ```
 
-The third Gradient Yellow Pink alpha value is preserved as captured.
+The third Gradient Yellow Pink alpha value is preserved as captured in the static HTML.
 
 ### Gradient Lavender Blue
 
@@ -66,6 +76,39 @@ radial-gradient(at 91% 89%, hsla(185, 93%, 91%, 1) 0, transparent 50%),
 radial-gradient(at 9% 88%, hsla(239, 100%, 86%, 1) 0, transparent 50%),
 hsla(7, 0%, 100%, 1)
 ```
+
+## Ambient Flow
+
+Ambient Flow is based on the static CSS gradients. Each animated HTML file keeps the theme inside its own color family. It does not use global hue rotation.
+
+The animation uses three CSS gradient layers:
+
+- `--gradient-a`: the base static recreation
+- `--gradient-b`: a slightly stronger same-palette variant
+- `--gradient-c`: a softer same-palette variant
+
+The layers cross-fade and move through these keyframes:
+
+- `ambient-flow-a`
+- `ambient-flow-b`
+- `ambient-flow-c`
+
+Each loop is set to `60s`.
+
+## Editing
+
+For static files, edit the `body { background: ... }` declaration in the matching file under `html/`.
+
+For animated files, edit these values in `.ms-forms-ambient-flow`:
+
+- `--theme-base`
+- `--gradient-a`
+- `--gradient-b`
+- `--gradient-c`
+
+To change the speed, edit the animation duration on `.layer-a`, `.layer-b`, and `.layer-c`.
+
+To change the movement, edit the `translate3d()`, `scale()`, and `rotate()` values in `ambient-flow-a`, `ambient-flow-b`, and `ambient-flow-c`.
 
 ## Independence
 
