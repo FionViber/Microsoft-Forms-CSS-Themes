@@ -82,23 +82,72 @@
     animation: ambient-flow-c 60s ease-in-out infinite;
   }
 
+  .picker-toggle {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 116px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid rgba(31, 35, 40, 0.14);
+    border-radius: 999px;
+    color: #1f2328;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 14px 38px rgba(31, 35, 40, 0.16);
+    backdrop-filter: blur(18px);
+    transform: translateX(-50%);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: 0;
+    cursor: pointer;
+  }
+
+  .picker-toggle:hover,
+  .picker-toggle:focus-visible,
+  .picker-toggle[aria-expanded="true"] {
+    border-color: rgba(31, 35, 40, 0.42);
+    outline: none;
+  }
+
   .toolbar {
     position: fixed;
-    right: 24px;
-    bottom: 24px;
-    left: 24px;
+    bottom: 76px;
+    left: 50%;
+    z-index: 2;
     display: grid;
     grid-template-columns: minmax(180px, 1fr) auto;
     gap: 12px;
     align-items: center;
+    width: min(1080px, calc(100% - 48px));
+    max-height: calc(100vh - 112px);
     max-width: 1080px;
-    margin: 0 auto;
     padding: 12px;
+    overflow: auto;
     border: 1px solid rgba(31, 35, 40, 0.1);
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.74);
     box-shadow: 0 18px 54px rgba(31, 35, 40, 0.12);
     backdrop-filter: blur(18px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 180ms ease;
+    visibility: hidden;
+  }
+
+  body[data-picker="open"] .toolbar {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+    visibility: visible;
   }
 
   .title-block {
@@ -234,13 +283,10 @@
   }
 
   @media (max-width: 960px) {
-    body {
-      overflow: auto;
-    }
-
     .toolbar {
       grid-template-columns: 1fr;
       align-items: stretch;
+      max-height: calc(100vh - 104px);
     }
 
     .theme-grid {
@@ -260,13 +306,14 @@
 
   @media (max-width: 420px) {
     .toolbar {
-      right: 12px;
-      bottom: 12px;
-      left: 12px;
+      bottom: 68px;
+      width: calc(100% - 24px);
+      max-height: calc(100vh - 92px);
     }
 
-    .theme-grid {
-      grid-template-columns: 1fr;
+    .picker-toggle {
+      bottom: 14px;
+      max-width: calc(100% - 24px);
     }
   }
 
@@ -277,13 +324,14 @@
   }
 </style>
 </head>
-<body data-mode="static">
+<body data-mode="static" data-picker="closed">
 <div class="stage" aria-hidden="true">
   <span class="gradient-layer layer-a"></span>
   <span class="gradient-layer layer-b"></span>
   <span class="gradient-layer layer-c"></span>
 </div>
-<main class="toolbar">
+<button class="picker-toggle" id="picker-toggle" type="button" aria-expanded="false" aria-controls="theme-panel">Themes</button>
+<main class="toolbar" id="theme-panel" aria-hidden="true">
   <section class="title-block" aria-live="polite">
     <h1 id="theme-title">Gradient Blue-Green</h1>
     <p>Static CSS renderings and Ambient Flow versions. Independent from Microsoft.</p>
@@ -342,6 +390,9 @@
   const themeTitle = document.querySelector("#theme-title");
   const htmlLink = document.querySelector("#html-link");
   const pngLink = document.querySelector("#png-link");
+  const pickerToggle = document.querySelector("#picker-toggle");
+  const themePanel = document.querySelector("#theme-panel");
+  const compactPicker = window.matchMedia("(max-width: 720px)");
 
   themes.forEach((theme) => {
     const button = document.createElement("button");
@@ -376,7 +427,27 @@
     if (shouldUpdateHash) {
       history.replaceState(null, "", `#${theme.id}`);
     }
+
+    if (shouldUpdateHash && compactPicker.matches) {
+      setPickerOpen(false);
+    }
   }
+
+  function setPickerOpen(isOpen) {
+    document.body.dataset.picker = isOpen ? "open" : "closed";
+    pickerToggle.setAttribute("aria-expanded", String(isOpen));
+    themePanel.setAttribute("aria-hidden", String(!isOpen));
+  }
+
+  pickerToggle.addEventListener("click", () => {
+    setPickerOpen(document.body.dataset.picker !== "open");
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setPickerOpen(false);
+    }
+  });
 
   setTheme(location.hash.replace("#", ""), false);
 </script>
