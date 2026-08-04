@@ -1,0 +1,42 @@
+name: Release Package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Build package
+        run: |
+          set -euo pipefail
+          package_root="MS-Forms-CSS-Themes"
+          version="${GITHUB_REF_NAME:-manual}"
+          mkdir -p "release/${package_root}"
+          cp README.md "release/${package_root}/"
+          cp index.html "release/${package_root}/"
+          cp -R html "release/${package_root}/"
+          cp -R images "release/${package_root}/"
+          cd release
+          zip -r "${package_root}-${version}.zip" "${package_root}"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME:-manual}"
+          package="release/MS-Forms-CSS-Themes-${version}.zip"
+          gh release create "${version}" "${package}" \
+            --title "MS Forms CSS Themes ${version}" \
+            --notes "Static CSS recreations and CSS-only Ambient Flow animated HTML files." \
+            --latest
