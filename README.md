@@ -2,7 +2,7 @@
 
 CSS-parameter recreations of four Microsoft Forms background themes.
 
-The static files recreate the observed CSS gradient parameters. The animated files add a slow same-palette motion layer named Ambient Flow.
+The static files recreate the observed CSS gradient parameters. The animated files add same-palette CSS-only Ambient Flow backgrounds with stronger diagonal color movement.
 
 Live page:
 https://fionviber.github.io/Microsoft-Forms-CSS-Themes/
@@ -10,6 +10,7 @@ https://fionviber.github.io/Microsoft-Forms-CSS-Themes/
 ## Capture
 
 - Package timestamp: 2026-08-04 13:43:36 +08:00
+- Animation update: 2026-09-08
 - Source package SHA-256: `819E07C469C7092044C13E089432EA596009070B1E15E68CCAE58A8B6AB695B5`
 - PNG size: 3840 x 2160
 - Static HTML: scalable CSS gradients
@@ -81,19 +82,15 @@ hsla(7, 0%, 100%, 1)
 
 Ambient Flow is based on the static CSS gradients. Each animated HTML file keeps the theme inside its own color family. It does not use global hue rotation.
 
-The animation uses three CSS gradient layers:
+The animation uses five CSS layers:
 
-- `--gradient-a`: the base static recreation
-- `--gradient-b`: a slightly stronger same-palette variant
-- `--gradient-c`: a softer same-palette variant
+- `--primary-diagonal-a`: the stronger color pair at one diagonal
+- `--primary-diagonal-b`: the same stronger color pair at the opposite diagonal
+- `--secondary-diagonal-a`: the softer color pair at one diagonal
+- `--secondary-diagonal-b`: the softer color pair at the opposite diagonal
+- `--soft-wash`: a low-contrast center wash
 
-The layers cross-fade and move through these keyframes:
-
-- `ambient-flow-a`
-- `ambient-flow-b`
-- `ambient-flow-c`
-
-Each loop is set to `60s`.
+The primary and secondary diagonals cross-fade over a 60-second loop, then return to the starting state.
 
 ## Editing
 
@@ -102,13 +99,16 @@ For static files, edit the `body { background: ... }` declaration in the matchin
 For animated files, edit these values in `.ms-forms-ambient-flow`:
 
 - `--theme-base`
-- `--gradient-a`
-- `--gradient-b`
-- `--gradient-c`
+- `--center-wash`
+- `--primary-diagonal-a`
+- `--primary-diagonal-b`
+- `--secondary-diagonal-a`
+- `--secondary-diagonal-b`
+- `--soft-wash`
 
-To change the speed, edit the animation duration on `.layer-a`, `.layer-b`, and `.layer-c`.
+To change the speed, edit the `60s` duration on the `.ambient-primary-a`, `.ambient-primary-b`, `.ambient-secondary-a`, `.ambient-secondary-b`, and `.ambient-soft-wash` animation declarations.
 
-To change the movement, edit the `translate3d()`, `scale()`, and `rotate()` values in `ambient-flow-a`, `ambient-flow-b`, and `ambient-flow-c`.
+To change the movement strength, edit the opacity and `scale()` values in `ambient-primary-a`, `ambient-primary-b`, `ambient-secondary-a`, `ambient-secondary-b`, and `ambient-soft-wash`.
 
 ## Independence
 

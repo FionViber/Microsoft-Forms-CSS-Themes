@@ -6,16 +6,14 @@
 <title>MS Forms CSS Themes</title>
 <style>
   :root {
-    --theme-background:
-      radial-gradient(at 12% 7%, hsla(156, 49%, 86%, 1) 0, transparent 50%),
-      radial-gradient(at 11% 87%, hsla(208, 97%, 81%, 1) 0, transparent 50%),
-      radial-gradient(at 80% 7%, hsla(181, 45%, 80%, 1) 0, transparent 50%),
-      radial-gradient(at 80% 90%, hsla(156, 49%, 86%, 1) 0, transparent 50%),
-      hsla(156, 0%, 100%, 1);
+    --theme-background: radial-gradient(at 12% 7%, hsla(156, 49%, 86%, 1) 0, transparent 50%), radial-gradient(at 11% 87%, hsla(208, 97%, 81%, 1) 0, transparent 50%), radial-gradient(at 80% 7%, hsla(181, 45%, 80%, 1) 0, transparent 50%), radial-gradient(at 80% 90%, hsla(156, 49%, 86%, 1) 0, transparent 50%), hsla(156, 0%, 100%, 1);
     --ambient-base: hsla(156, 0%, 100%, 1);
-    --ambient-a: var(--theme-background);
-    --ambient-b: var(--theme-background);
-    --ambient-c: var(--theme-background);
+    --ambient-center-wash: radial-gradient(at 50% 50%, hsla(181, 52%, 89%, 0.62) 0, transparent 64%);
+    --ambient-primary-diagonal-a: radial-gradient(circle at 10% 88%, hsla(208, 100%, 74%, 0.92) 0, hsla(208, 100%, 82%, 0.58) 22%, transparent 50%), radial-gradient(circle at 90% 12%, hsla(204, 100%, 76%, 0.88) 0, hsla(204, 100%, 84%, 0.5) 22%, transparent 50%);
+    --ambient-primary-diagonal-b: radial-gradient(circle at 11% 12%, hsla(208, 100%, 75%, 0.9) 0, hsla(208, 100%, 84%, 0.54) 23%, transparent 51%), radial-gradient(circle at 89% 88%, hsla(203, 100%, 74%, 0.9) 0, hsla(203, 100%, 83%, 0.52) 23%, transparent 51%);
+    --ambient-secondary-diagonal-a: radial-gradient(circle at 10% 12%, hsla(158, 66%, 84%, 0.82) 0, hsla(158, 60%, 90%, 0.56) 24%, transparent 52%), radial-gradient(circle at 90% 88%, hsla(181, 62%, 78%, 0.72) 0, hsla(181, 58%, 88%, 0.5) 24%, transparent 52%);
+    --ambient-secondary-diagonal-b: radial-gradient(circle at 10% 88%, hsla(160, 68%, 84%, 0.78) 0, hsla(160, 60%, 90%, 0.52) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(181, 64%, 78%, 0.7) 0, hsla(181, 56%, 88%, 0.48) 24%, transparent 52%);
+    --ambient-soft-wash: radial-gradient(circle at 52% 48%, hsla(184, 80%, 90%, 0.56) 0, transparent 42%), radial-gradient(circle at 50% 54%, hsla(156, 62%, 88%, 0.5) 0, transparent 48%);
   }
 
   * {
@@ -48,7 +46,7 @@
   .gradient-layer {
     display: none;
     position: absolute;
-    inset: -22vmax;
+    inset: 0;
     transform-origin: 50% 50%;
     will-change: opacity, transform;
   }
@@ -58,28 +56,47 @@
   }
 
   body[data-mode="dynamic"] .stage {
-    background: var(--ambient-base);
+    background: var(--ambient-center-wash), var(--ambient-base);
   }
 
   body[data-mode="dynamic"] .gradient-layer {
     display: block;
   }
 
-  body[data-mode="dynamic"] .layer-a {
-    background: var(--ambient-a);
-    animation: ambient-flow-a 60s ease-in-out infinite;
+  body[data-mode="dynamic"] .ambient-primary-a {
+    background: var(--ambient-primary-diagonal-a);
+    opacity: 0.86;
+    transform: scale(1);
+    animation: ambient-primary-a 60s ease-in-out infinite;
   }
 
-  body[data-mode="dynamic"] .layer-b {
-    background: var(--ambient-b);
-    filter: saturate(1.08) brightness(1.02);
-    animation: ambient-flow-b 60s ease-in-out infinite;
+  body[data-mode="dynamic"] .ambient-primary-b {
+    background: var(--ambient-primary-diagonal-b);
+    opacity: 0.08;
+    transform: scale(1.03);
+    animation: ambient-primary-b 60s ease-in-out infinite;
   }
 
-  body[data-mode="dynamic"] .layer-c {
-    background: var(--ambient-c);
-    filter: blur(18px) saturate(1.04) brightness(1.01);
-    animation: ambient-flow-c 60s ease-in-out infinite;
+  body[data-mode="dynamic"] .ambient-secondary-a {
+    background: var(--ambient-secondary-diagonal-a);
+    opacity: 0.72;
+    transform: scale(1);
+    animation: ambient-secondary-a 60s ease-in-out infinite;
+  }
+
+  body[data-mode="dynamic"] .ambient-secondary-b {
+    background: var(--ambient-secondary-diagonal-b);
+    opacity: 0.12;
+    transform: scale(1.03);
+    animation: ambient-secondary-b 60s ease-in-out infinite;
+  }
+
+  body[data-mode="dynamic"] .ambient-soft-wash {
+    background: var(--ambient-soft-wash);
+    filter: blur(16px) saturate(1.08);
+    opacity: 0.48;
+    transform: scale(1);
+    animation: ambient-soft-wash 60s ease-in-out infinite;
   }
 
   .picker-toggle {
@@ -261,25 +278,36 @@
     outline: none;
   }
 
-  @keyframes ambient-flow-a {
-    0% { opacity: 1; transform: translate3d(-6%, -4%, 0) scale(1.08) rotate(-4deg); }
-    33% { opacity: 0.92; transform: translate3d(5%, 3%, 0) scale(1.14) rotate(3deg); }
-    66% { opacity: 0.96; transform: translate3d(3%, -5%, 0) scale(1.1) rotate(6deg); }
-    100% { opacity: 1; transform: translate3d(-6%, -4%, 0) scale(1.08) rotate(-4deg); }
+  @keyframes ambient-primary-a {
+    0% { opacity: 0.86; transform: scale(1); }
+    50% { opacity: 0.08; transform: scale(1.03); }
+    100% { opacity: 0.86; transform: scale(1); }
   }
 
-  @keyframes ambient-flow-b {
-    0% { opacity: 0.08; transform: translate3d(6%, 5%, 0) scale(1.12) rotate(3deg); }
-    35% { opacity: 0.52; transform: translate3d(-5%, 4%, 0) scale(1.2) rotate(-6deg); }
-    70% { opacity: 0.3; transform: translate3d(-2%, -6%, 0) scale(1.16) rotate(7deg); }
-    100% { opacity: 0.08; transform: translate3d(6%, 5%, 0) scale(1.12) rotate(3deg); }
+  @keyframes ambient-primary-b {
+    0% { opacity: 0.08; transform: scale(1.03); }
+    50% { opacity: 0.84; transform: scale(1); }
+    100% { opacity: 0.08; transform: scale(1.03); }
   }
 
-  @keyframes ambient-flow-c {
-    0% { opacity: 0.16; transform: translate3d(-4%, 7%, 0) scale(1.16) rotate(5deg); }
-    40% { opacity: 0.38; transform: translate3d(7%, -3%, 0) scale(1.24) rotate(-7deg); }
-    75% { opacity: 0.24; transform: translate3d(-7%, -2%, 0) scale(1.18) rotate(4deg); }
-    100% { opacity: 0.16; transform: translate3d(-4%, 7%, 0) scale(1.16) rotate(5deg); }
+  @keyframes ambient-secondary-a {
+    0% { opacity: 0.72; transform: scale(1); }
+    50% { opacity: 0.12; transform: scale(1.03); }
+    100% { opacity: 0.72; transform: scale(1); }
+  }
+
+  @keyframes ambient-secondary-b {
+    0% { opacity: 0.12; transform: scale(1.03); }
+    50% { opacity: 0.68; transform: scale(1); }
+    100% { opacity: 0.12; transform: scale(1.03); }
+  }
+
+  @keyframes ambient-soft-wash {
+    0% { opacity: 0.48; transform: scale(1); }
+    25% { opacity: 0.64; transform: scale(1.03); }
+    50% { opacity: 0.5; transform: scale(1.01); }
+    75% { opacity: 0.64; transform: scale(1.03); }
+    100% { opacity: 0.48; transform: scale(1); }
   }
 
   @media (max-width: 960px) {
@@ -326,9 +354,11 @@
 </head>
 <body data-mode="static" data-picker="closed">
 <div class="stage" aria-hidden="true">
-  <span class="gradient-layer layer-a"></span>
-  <span class="gradient-layer layer-b"></span>
-  <span class="gradient-layer layer-c"></span>
+  <span class="gradient-layer ambient-soft-wash"></span>
+  <span class="gradient-layer ambient-secondary-a"></span>
+  <span class="gradient-layer ambient-secondary-b"></span>
+  <span class="gradient-layer ambient-primary-a"></span>
+  <span class="gradient-layer ambient-primary-b"></span>
 </div>
 <button class="picker-toggle" id="picker-toggle" type="button" aria-expanded="false" aria-controls="theme-panel">Themes</button>
 <main class="toolbar" id="theme-panel" aria-hidden="true">
@@ -343,47 +373,167 @@
   <nav class="theme-grid" aria-label="Themes" id="theme-grid"></nav>
 </main>
 <script>
-  const blueGreen = {
-    base: "hsla(156, 0%, 100%, 1)",
-    static: "radial-gradient(at 12% 7%, hsla(156, 49%, 86%, 1) 0, transparent 50%), radial-gradient(at 11% 87%, hsla(208, 97%, 81%, 1) 0, transparent 50%), radial-gradient(at 80% 7%, hsla(181, 45%, 80%, 1) 0, transparent 50%), radial-gradient(at 80% 90%, hsla(156, 49%, 86%, 1) 0, transparent 50%), hsla(156, 0%, 100%, 1)",
-    a: "radial-gradient(at 12% 7%, hsla(156, 49%, 86%, 1) 0, transparent 50%), radial-gradient(at 11% 87%, hsla(208, 97%, 81%, 1) 0, transparent 50%), radial-gradient(at 80% 7%, hsla(181, 45%, 80%, 1) 0, transparent 50%), radial-gradient(at 80% 90%, hsla(156, 49%, 86%, 1) 0, transparent 50%), hsla(156, 0%, 100%, 1)",
-    b: "radial-gradient(at 15% 9%, hsla(156, 58%, 82%, 1) 0, transparent 52%), radial-gradient(at 14% 84%, hsla(203, 100%, 76%, 1) 0, transparent 52%), radial-gradient(at 76% 10%, hsla(181, 58%, 76%, 1) 0, transparent 52%), radial-gradient(at 77% 86%, hsla(160, 58%, 82%, 1) 0, transparent 52%), hsla(156, 0%, 100%, 1)",
-    c: "radial-gradient(at 9% 5%, hsla(158, 42%, 90%, 1) 0, transparent 54%), radial-gradient(at 9% 91%, hsla(211, 96%, 84%, 1) 0, transparent 54%), radial-gradient(at 84% 5%, hsla(184, 42%, 84%, 1) 0, transparent 54%), radial-gradient(at 84% 92%, hsla(154, 44%, 90%, 1) 0, transparent 54%), hsla(156, 0%, 100%, 1)"
-  };
-
-  const purpleBlue = {
-    base: "hsla(0, 0%, 100%, 1)",
-    static: "radial-gradient(at 90% 13%, hsla(241, 100%, 88%, 1) 0, transparent 50%), radial-gradient(at 11% 88%, hsla(269, 100%, 90%, 1) 0, transparent 50%), radial-gradient(at 82% 82%, hsla(215, 100%, 95%, 1) 0, transparent 50%), radial-gradient(at 12% 7%, hsla(215, 100%, 95%, 1) 0, transparent 50%), hsla(0, 0%, 100%, 1)",
-    a: "radial-gradient(at 90% 13%, hsla(241, 100%, 88%, 1) 0, transparent 50%), radial-gradient(at 11% 88%, hsla(269, 100%, 90%, 1) 0, transparent 50%), radial-gradient(at 82% 82%, hsla(215, 100%, 95%, 1) 0, transparent 50%), radial-gradient(at 12% 7%, hsla(215, 100%, 95%, 1) 0, transparent 50%), hsla(0, 0%, 100%, 1)",
-    b: "radial-gradient(at 86% 16%, hsla(241, 100%, 84%, 1) 0, transparent 52%), radial-gradient(at 15% 84%, hsla(268, 100%, 86%, 1) 0, transparent 52%), radial-gradient(at 78% 78%, hsla(218, 100%, 91%, 1) 0, transparent 52%), radial-gradient(at 15% 10%, hsla(218, 100%, 91%, 1) 0, transparent 52%), hsla(0, 0%, 100%, 1)",
-    c: "radial-gradient(at 94% 10%, hsla(244, 100%, 91%, 1) 0, transparent 54%), radial-gradient(at 8% 92%, hsla(269, 100%, 93%, 1) 0, transparent 54%), radial-gradient(at 86% 86%, hsla(214, 100%, 96%, 1) 0, transparent 54%), radial-gradient(at 8% 4%, hsla(214, 100%, 96%, 1) 0, transparent 54%), hsla(0, 0%, 100%, 1)"
-  };
-
-  const yellowPink = {
-    base: "hsla(7, 0%, 100%, 1)",
-    static: "radial-gradient(at 91% 12%, hsla(16, 77%, 81%, 1) 0, transparent 50%), radial-gradient(at 9% 13%, hsla(0, 82%, 88%, 1) 0, transparent 50%), radial-gradient(at 91% 89%, hsla(0, 82%, 88%, 11) 0, transparent 50%), radial-gradient(at 9% 88%, hsla(44, 100%, 83%, 1) 0, transparent 50%), hsla(7, 0%, 100%, 1)",
-    a: "radial-gradient(at 91% 12%, hsla(16, 77%, 81%, 1) 0, transparent 50%), radial-gradient(at 9% 13%, hsla(0, 82%, 88%, 1) 0, transparent 50%), radial-gradient(at 91% 89%, hsla(0, 82%, 88%, 1) 0, transparent 50%), radial-gradient(at 9% 88%, hsla(44, 100%, 83%, 1) 0, transparent 50%), hsla(7, 0%, 100%, 1)",
-    b: "radial-gradient(at 87% 15%, hsla(17, 82%, 76%, 1) 0, transparent 52%), radial-gradient(at 13% 15%, hsla(358, 86%, 84%, 1) 0, transparent 52%), radial-gradient(at 87% 85%, hsla(358, 86%, 84%, 1) 0, transparent 52%), radial-gradient(at 13% 84%, hsla(43, 100%, 77%, 1) 0, transparent 52%), hsla(7, 0%, 100%, 1)",
-    c: "radial-gradient(at 94% 9%, hsla(18, 70%, 86%, 1) 0, transparent 54%), radial-gradient(at 6% 10%, hsla(0, 76%, 91%, 1) 0, transparent 54%), radial-gradient(at 94% 92%, hsla(0, 76%, 91%, 1) 0, transparent 54%), radial-gradient(at 6% 92%, hsla(44, 100%, 88%, 1) 0, transparent 54%), hsla(7, 0%, 100%, 1)"
-  };
-
-  const lavenderBlue = {
-    base: "hsla(7, 0%, 100%, 1)",
-    static: "radial-gradient(at 91% 12%, hsla(211, 87%, 84%, 1) 0, transparent 50%), radial-gradient(at 9% 13%, hsla(185, 93%, 91%, 1) 0, transparent 50%), radial-gradient(at 91% 89%, hsla(185, 93%, 91%, 1) 0, transparent 50%), radial-gradient(at 9% 88%, hsla(239, 100%, 86%, 1) 0, transparent 50%), hsla(7, 0%, 100%, 1)",
-    a: "radial-gradient(at 91% 12%, hsla(211, 87%, 84%, 1) 0, transparent 50%), radial-gradient(at 9% 13%, hsla(185, 93%, 91%, 1) 0, transparent 50%), radial-gradient(at 91% 89%, hsla(185, 93%, 91%, 1) 0, transparent 50%), radial-gradient(at 9% 88%, hsla(239, 100%, 86%, 1) 0, transparent 50%), hsla(7, 0%, 100%, 1)",
-    b: "radial-gradient(at 87% 15%, hsla(211, 92%, 79%, 1) 0, transparent 52%), radial-gradient(at 13% 15%, hsla(186, 94%, 87%, 1) 0, transparent 52%), radial-gradient(at 87% 85%, hsla(186, 94%, 87%, 1) 0, transparent 52%), radial-gradient(at 13% 84%, hsla(239, 100%, 82%, 1) 0, transparent 52%), hsla(7, 0%, 100%, 1)",
-    c: "radial-gradient(at 94% 9%, hsla(212, 82%, 88%, 1) 0, transparent 54%), radial-gradient(at 6% 10%, hsla(185, 88%, 94%, 1) 0, transparent 54%), radial-gradient(at 94% 92%, hsla(185, 88%, 94%, 1) 0, transparent 54%), radial-gradient(at 6% 92%, hsla(240, 100%, 90%, 1) 0, transparent 54%), hsla(7, 0%, 100%, 1)"
-  };
-
   const themes = [
-    { id: "gradient-blue-green", name: "Gradient Blue-Green", kind: "Static", mode: "static", file: "html/gradient-blue-green.html", image: "images/gradient-blue-green.png", values: blueGreen },
-    { id: "gradient-purple-blue", name: "Gradient Purple Blue", kind: "Static", mode: "static", file: "html/gradient-purple-blue.html", image: "images/gradient-purple-blue.png", values: purpleBlue },
-    { id: "gradient-yellow-pink", name: "Gradient Yellow Pink", kind: "Static", mode: "static", file: "html/gradient-yellow-pink.html", image: "images/gradient-yellow-pink.png", values: yellowPink },
-    { id: "gradient-lavender-blue", name: "Gradient Lavender Blue", kind: "Static", mode: "static", file: "html/gradient-lavender-blue.html", image: "images/gradient-lavender-blue.png", values: lavenderBlue },
-    { id: "gradient-blue-green-ambient-flow", name: "Gradient Blue-Green", kind: "Ambient Flow", mode: "dynamic", file: "html/gradient-blue-green-ambient-flow.html", image: "images/gradient-blue-green.png", values: blueGreen },
-    { id: "gradient-purple-blue-ambient-flow", name: "Gradient Purple Blue", kind: "Ambient Flow", mode: "dynamic", file: "html/gradient-purple-blue-ambient-flow.html", image: "images/gradient-purple-blue.png", values: purpleBlue },
-    { id: "gradient-yellow-pink-ambient-flow", name: "Gradient Yellow Pink", kind: "Ambient Flow", mode: "dynamic", file: "html/gradient-yellow-pink-ambient-flow.html", image: "images/gradient-yellow-pink.png", values: yellowPink },
-    { id: "gradient-lavender-blue-ambient-flow", name: "Gradient Lavender Blue", kind: "Ambient Flow", mode: "dynamic", file: "html/gradient-lavender-blue-ambient-flow.html", image: "images/gradient-lavender-blue.png", values: lavenderBlue }
+      {
+          "id": "gradient-blue-green",
+          "name": "Gradient Blue-Green",
+          "kind": "Static",
+          "mode": "static",
+          "file": "html/gradient-blue-green.html",
+          "image": "images/gradient-blue-green.png",
+          "values": {
+              "id": "gradient-blue-green",
+              "name": "Gradient Blue-Green",
+              "base": "hsla(156, 0%, 100%, 1)",
+              "staticBackground": "radial-gradient(at 12% 7%, hsla(156, 49%, 86%, 1) 0, transparent 50%), radial-gradient(at 11% 87%, hsla(208, 97%, 81%, 1) 0, transparent 50%), radial-gradient(at 80% 7%, hsla(181, 45%, 80%, 1) 0, transparent 50%), radial-gradient(at 80% 90%, hsla(156, 49%, 86%, 1) 0, transparent 50%), hsla(156, 0%, 100%, 1)",
+              "centerWash": "radial-gradient(at 50% 50%, hsla(181, 52%, 89%, 0.62) 0, transparent 64%)",
+              "primaryA": "radial-gradient(circle at 10% 88%, hsla(208, 100%, 74%, 0.92) 0, hsla(208, 100%, 82%, 0.58) 22%, transparent 50%), radial-gradient(circle at 90% 12%, hsla(204, 100%, 76%, 0.88) 0, hsla(204, 100%, 84%, 0.5) 22%, transparent 50%)",
+              "primaryB": "radial-gradient(circle at 11% 12%, hsla(208, 100%, 75%, 0.9) 0, hsla(208, 100%, 84%, 0.54) 23%, transparent 51%), radial-gradient(circle at 89% 88%, hsla(203, 100%, 74%, 0.9) 0, hsla(203, 100%, 83%, 0.52) 23%, transparent 51%)",
+              "secondaryA": "radial-gradient(circle at 10% 12%, hsla(158, 66%, 84%, 0.82) 0, hsla(158, 60%, 90%, 0.56) 24%, transparent 52%), radial-gradient(circle at 90% 88%, hsla(181, 62%, 78%, 0.72) 0, hsla(181, 58%, 88%, 0.5) 24%, transparent 52%)",
+              "secondaryB": "radial-gradient(circle at 10% 88%, hsla(160, 68%, 84%, 0.78) 0, hsla(160, 60%, 90%, 0.52) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(181, 64%, 78%, 0.7) 0, hsla(181, 56%, 88%, 0.48) 24%, transparent 52%)",
+              "softWash": "radial-gradient(circle at 52% 48%, hsla(184, 80%, 90%, 0.56) 0, transparent 42%), radial-gradient(circle at 50% 54%, hsla(156, 62%, 88%, 0.5) 0, transparent 48%)"
+          }
+      },
+      {
+          "id": "gradient-blue-green-ambient-flow",
+          "name": "Gradient Blue-Green",
+          "kind": "Ambient Flow",
+          "mode": "dynamic",
+          "file": "html/gradient-blue-green-ambient-flow.html",
+          "image": "images/gradient-blue-green.png",
+          "values": {
+              "id": "gradient-blue-green",
+              "name": "Gradient Blue-Green",
+              "base": "hsla(156, 0%, 100%, 1)",
+              "staticBackground": "radial-gradient(at 12% 7%, hsla(156, 49%, 86%, 1) 0, transparent 50%), radial-gradient(at 11% 87%, hsla(208, 97%, 81%, 1) 0, transparent 50%), radial-gradient(at 80% 7%, hsla(181, 45%, 80%, 1) 0, transparent 50%), radial-gradient(at 80% 90%, hsla(156, 49%, 86%, 1) 0, transparent 50%), hsla(156, 0%, 100%, 1)",
+              "centerWash": "radial-gradient(at 50% 50%, hsla(181, 52%, 89%, 0.62) 0, transparent 64%)",
+              "primaryA": "radial-gradient(circle at 10% 88%, hsla(208, 100%, 74%, 0.92) 0, hsla(208, 100%, 82%, 0.58) 22%, transparent 50%), radial-gradient(circle at 90% 12%, hsla(204, 100%, 76%, 0.88) 0, hsla(204, 100%, 84%, 0.5) 22%, transparent 50%)",
+              "primaryB": "radial-gradient(circle at 11% 12%, hsla(208, 100%, 75%, 0.9) 0, hsla(208, 100%, 84%, 0.54) 23%, transparent 51%), radial-gradient(circle at 89% 88%, hsla(203, 100%, 74%, 0.9) 0, hsla(203, 100%, 83%, 0.52) 23%, transparent 51%)",
+              "secondaryA": "radial-gradient(circle at 10% 12%, hsla(158, 66%, 84%, 0.82) 0, hsla(158, 60%, 90%, 0.56) 24%, transparent 52%), radial-gradient(circle at 90% 88%, hsla(181, 62%, 78%, 0.72) 0, hsla(181, 58%, 88%, 0.5) 24%, transparent 52%)",
+              "secondaryB": "radial-gradient(circle at 10% 88%, hsla(160, 68%, 84%, 0.78) 0, hsla(160, 60%, 90%, 0.52) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(181, 64%, 78%, 0.7) 0, hsla(181, 56%, 88%, 0.48) 24%, transparent 52%)",
+              "softWash": "radial-gradient(circle at 52% 48%, hsla(184, 80%, 90%, 0.56) 0, transparent 42%), radial-gradient(circle at 50% 54%, hsla(156, 62%, 88%, 0.5) 0, transparent 48%)"
+          }
+      },
+      {
+          "id": "gradient-purple-blue",
+          "name": "Gradient Purple Blue",
+          "kind": "Static",
+          "mode": "static",
+          "file": "html/gradient-purple-blue.html",
+          "image": "images/gradient-purple-blue.png",
+          "values": {
+              "id": "gradient-purple-blue",
+              "name": "Gradient Purple Blue",
+              "base": "hsla(0, 0%, 100%, 1)",
+              "staticBackground": "radial-gradient(at 90% 13%, hsla(241, 100%, 88%, 1) 0, transparent 50%), radial-gradient(at 11% 88%, hsla(269, 100%, 90%, 1) 0, transparent 50%), radial-gradient(at 82% 82%, hsla(215, 100%, 95%, 1) 0, transparent 50%), radial-gradient(at 12% 7%, hsla(215, 100%, 95%, 1) 0, transparent 50%), hsla(0, 0%, 100%, 1)",
+              "centerWash": "radial-gradient(at 50% 50%, hsla(235, 100%, 94%, 0.64) 0, transparent 64%)",
+              "primaryA": "radial-gradient(circle at 10% 88%, hsla(269, 100%, 83%, 0.88) 0, hsla(269, 100%, 90%, 0.54) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(241, 100%, 82%, 0.84) 0, hsla(241, 100%, 89%, 0.52) 24%, transparent 52%)",
+              "primaryB": "radial-gradient(circle at 11% 12%, hsla(241, 100%, 84%, 0.84) 0, hsla(241, 100%, 90%, 0.52) 24%, transparent 52%), radial-gradient(circle at 89% 88%, hsla(269, 100%, 84%, 0.86) 0, hsla(269, 100%, 91%, 0.54) 24%, transparent 52%)",
+              "secondaryA": "radial-gradient(circle at 10% 12%, hsla(215, 100%, 90%, 0.74) 0, hsla(215, 100%, 96%, 0.5) 24%, transparent 52%), radial-gradient(circle at 90% 88%, hsla(222, 100%, 91%, 0.66) 0, hsla(222, 100%, 96%, 0.46) 24%, transparent 52%)",
+              "secondaryB": "radial-gradient(circle at 10% 88%, hsla(218, 100%, 91%, 0.68) 0, hsla(218, 100%, 96%, 0.48) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(215, 100%, 90%, 0.72) 0, hsla(215, 100%, 96%, 0.5) 24%, transparent 52%)",
+              "softWash": "radial-gradient(circle at 52% 48%, hsla(232, 100%, 94%, 0.56) 0, transparent 42%), radial-gradient(circle at 50% 54%, hsla(269, 100%, 93%, 0.46) 0, transparent 48%)"
+          }
+      },
+      {
+          "id": "gradient-purple-blue-ambient-flow",
+          "name": "Gradient Purple Blue",
+          "kind": "Ambient Flow",
+          "mode": "dynamic",
+          "file": "html/gradient-purple-blue-ambient-flow.html",
+          "image": "images/gradient-purple-blue.png",
+          "values": {
+              "id": "gradient-purple-blue",
+              "name": "Gradient Purple Blue",
+              "base": "hsla(0, 0%, 100%, 1)",
+              "staticBackground": "radial-gradient(at 90% 13%, hsla(241, 100%, 88%, 1) 0, transparent 50%), radial-gradient(at 11% 88%, hsla(269, 100%, 90%, 1) 0, transparent 50%), radial-gradient(at 82% 82%, hsla(215, 100%, 95%, 1) 0, transparent 50%), radial-gradient(at 12% 7%, hsla(215, 100%, 95%, 1) 0, transparent 50%), hsla(0, 0%, 100%, 1)",
+              "centerWash": "radial-gradient(at 50% 50%, hsla(235, 100%, 94%, 0.64) 0, transparent 64%)",
+              "primaryA": "radial-gradient(circle at 10% 88%, hsla(269, 100%, 83%, 0.88) 0, hsla(269, 100%, 90%, 0.54) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(241, 100%, 82%, 0.84) 0, hsla(241, 100%, 89%, 0.52) 24%, transparent 52%)",
+              "primaryB": "radial-gradient(circle at 11% 12%, hsla(241, 100%, 84%, 0.84) 0, hsla(241, 100%, 90%, 0.52) 24%, transparent 52%), radial-gradient(circle at 89% 88%, hsla(269, 100%, 84%, 0.86) 0, hsla(269, 100%, 91%, 0.54) 24%, transparent 52%)",
+              "secondaryA": "radial-gradient(circle at 10% 12%, hsla(215, 100%, 90%, 0.74) 0, hsla(215, 100%, 96%, 0.5) 24%, transparent 52%), radial-gradient(circle at 90% 88%, hsla(222, 100%, 91%, 0.66) 0, hsla(222, 100%, 96%, 0.46) 24%, transparent 52%)",
+              "secondaryB": "radial-gradient(circle at 10% 88%, hsla(218, 100%, 91%, 0.68) 0, hsla(218, 100%, 96%, 0.48) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(215, 100%, 90%, 0.72) 0, hsla(215, 100%, 96%, 0.5) 24%, transparent 52%)",
+              "softWash": "radial-gradient(circle at 52% 48%, hsla(232, 100%, 94%, 0.56) 0, transparent 42%), radial-gradient(circle at 50% 54%, hsla(269, 100%, 93%, 0.46) 0, transparent 48%)"
+          }
+      },
+      {
+          "id": "gradient-yellow-pink",
+          "name": "Gradient Yellow Pink",
+          "kind": "Static",
+          "mode": "static",
+          "file": "html/gradient-yellow-pink.html",
+          "image": "images/gradient-yellow-pink.png",
+          "values": {
+              "id": "gradient-yellow-pink",
+              "name": "Gradient Yellow Pink",
+              "base": "hsla(7, 0%, 100%, 1)",
+              "staticBackground": "radial-gradient(at 91% 12%, hsla(16, 77%, 81%, 1) 0, transparent 50%), radial-gradient(at 9% 13%, hsla(0, 82%, 88%, 1) 0, transparent 50%), radial-gradient(at 91% 89%, hsla(0, 82%, 88%, 11) 0, transparent 50%), radial-gradient(at 9% 88%, hsla(44, 100%, 83%, 1) 0, transparent 50%), hsla(7, 0%, 100%, 1)",
+              "centerWash": "radial-gradient(at 50% 50%, hsla(24, 92%, 90%, 0.58) 0, transparent 64%)",
+              "primaryA": "radial-gradient(circle at 10% 88%, hsla(0, 86%, 82%, 0.86) 0, hsla(0, 82%, 89%, 0.54) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(16, 85%, 75%, 0.84) 0, hsla(16, 78%, 84%, 0.52) 24%, transparent 52%)",
+              "primaryB": "radial-gradient(circle at 11% 12%, hsla(0, 86%, 82%, 0.84) 0, hsla(0, 82%, 90%, 0.52) 24%, transparent 52%), radial-gradient(circle at 89% 88%, hsla(358, 86%, 82%, 0.86) 0, hsla(358, 82%, 89%, 0.54) 24%, transparent 52%)",
+              "secondaryA": "radial-gradient(circle at 10% 12%, hsla(44, 100%, 76%, 0.72) 0, hsla(44, 100%, 86%, 0.48) 24%, transparent 52%), radial-gradient(circle at 90% 88%, hsla(34, 95%, 80%, 0.62) 0, hsla(34, 95%, 90%, 0.44) 24%, transparent 52%)",
+              "secondaryB": "radial-gradient(circle at 10% 88%, hsla(44, 100%, 76%, 0.76) 0, hsla(44, 100%, 86%, 0.5) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(34, 95%, 79%, 0.66) 0, hsla(34, 95%, 90%, 0.46) 24%, transparent 52%)",
+              "softWash": "radial-gradient(circle at 52% 48%, hsla(0, 84%, 91%, 0.52) 0, transparent 42%), radial-gradient(circle at 50% 54%, hsla(44, 100%, 88%, 0.48) 0, transparent 48%)"
+          }
+      },
+      {
+          "id": "gradient-yellow-pink-ambient-flow",
+          "name": "Gradient Yellow Pink",
+          "kind": "Ambient Flow",
+          "mode": "dynamic",
+          "file": "html/gradient-yellow-pink-ambient-flow.html",
+          "image": "images/gradient-yellow-pink.png",
+          "values": {
+              "id": "gradient-yellow-pink",
+              "name": "Gradient Yellow Pink",
+              "base": "hsla(7, 0%, 100%, 1)",
+              "staticBackground": "radial-gradient(at 91% 12%, hsla(16, 77%, 81%, 1) 0, transparent 50%), radial-gradient(at 9% 13%, hsla(0, 82%, 88%, 1) 0, transparent 50%), radial-gradient(at 91% 89%, hsla(0, 82%, 88%, 11) 0, transparent 50%), radial-gradient(at 9% 88%, hsla(44, 100%, 83%, 1) 0, transparent 50%), hsla(7, 0%, 100%, 1)",
+              "centerWash": "radial-gradient(at 50% 50%, hsla(24, 92%, 90%, 0.58) 0, transparent 64%)",
+              "primaryA": "radial-gradient(circle at 10% 88%, hsla(0, 86%, 82%, 0.86) 0, hsla(0, 82%, 89%, 0.54) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(16, 85%, 75%, 0.84) 0, hsla(16, 78%, 84%, 0.52) 24%, transparent 52%)",
+              "primaryB": "radial-gradient(circle at 11% 12%, hsla(0, 86%, 82%, 0.84) 0, hsla(0, 82%, 90%, 0.52) 24%, transparent 52%), radial-gradient(circle at 89% 88%, hsla(358, 86%, 82%, 0.86) 0, hsla(358, 82%, 89%, 0.54) 24%, transparent 52%)",
+              "secondaryA": "radial-gradient(circle at 10% 12%, hsla(44, 100%, 76%, 0.72) 0, hsla(44, 100%, 86%, 0.48) 24%, transparent 52%), radial-gradient(circle at 90% 88%, hsla(34, 95%, 80%, 0.62) 0, hsla(34, 95%, 90%, 0.44) 24%, transparent 52%)",
+              "secondaryB": "radial-gradient(circle at 10% 88%, hsla(44, 100%, 76%, 0.76) 0, hsla(44, 100%, 86%, 0.5) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(34, 95%, 79%, 0.66) 0, hsla(34, 95%, 90%, 0.46) 24%, transparent 52%)",
+              "softWash": "radial-gradient(circle at 52% 48%, hsla(0, 84%, 91%, 0.52) 0, transparent 42%), radial-gradient(circle at 50% 54%, hsla(44, 100%, 88%, 0.48) 0, transparent 48%)"
+          }
+      },
+      {
+          "id": "gradient-lavender-blue",
+          "name": "Gradient Lavender Blue",
+          "kind": "Static",
+          "mode": "static",
+          "file": "html/gradient-lavender-blue.html",
+          "image": "images/gradient-lavender-blue.png",
+          "values": {
+              "id": "gradient-lavender-blue",
+              "name": "Gradient Lavender Blue",
+              "base": "hsla(7, 0%, 100%, 1)",
+              "staticBackground": "radial-gradient(at 91% 12%, hsla(211, 87%, 84%, 1) 0, transparent 50%), radial-gradient(at 9% 13%, hsla(185, 93%, 91%, 1) 0, transparent 50%), radial-gradient(at 91% 89%, hsla(185, 93%, 91%, 1) 0, transparent 50%), radial-gradient(at 9% 88%, hsla(239, 100%, 86%, 1) 0, transparent 50%), hsla(7, 0%, 100%, 1)",
+              "centerWash": "radial-gradient(at 50% 50%, hsla(199, 100%, 91%, 0.6) 0, transparent 64%)",
+              "primaryA": "radial-gradient(circle at 10% 88%, hsla(239, 100%, 78%, 0.86) 0, hsla(239, 100%, 88%, 0.54) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(211, 95%, 74%, 0.84) 0, hsla(211, 88%, 84%, 0.52) 24%, transparent 52%)",
+              "primaryB": "radial-gradient(circle at 11% 12%, hsla(211, 95%, 75%, 0.84) 0, hsla(211, 88%, 86%, 0.52) 24%, transparent 52%), radial-gradient(circle at 89% 88%, hsla(239, 100%, 79%, 0.84) 0, hsla(239, 100%, 88%, 0.52) 24%, transparent 52%)",
+              "secondaryA": "radial-gradient(circle at 10% 12%, hsla(185, 94%, 83%, 0.76) 0, hsla(185, 93%, 92%, 0.5) 24%, transparent 52%), radial-gradient(circle at 90% 88%, hsla(185, 94%, 84%, 0.68) 0, hsla(185, 93%, 93%, 0.46) 24%, transparent 52%)",
+              "secondaryB": "radial-gradient(circle at 10% 88%, hsla(185, 94%, 84%, 0.7) 0, hsla(185, 93%, 93%, 0.48) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(185, 94%, 83%, 0.72) 0, hsla(185, 93%, 92%, 0.5) 24%, transparent 52%)",
+              "softWash": "radial-gradient(circle at 52% 48%, hsla(211, 92%, 90%, 0.52) 0, transparent 42%), radial-gradient(circle at 50% 54%, hsla(185, 94%, 91%, 0.5) 0, transparent 48%)"
+          }
+      },
+      {
+          "id": "gradient-lavender-blue-ambient-flow",
+          "name": "Gradient Lavender Blue",
+          "kind": "Ambient Flow",
+          "mode": "dynamic",
+          "file": "html/gradient-lavender-blue-ambient-flow.html",
+          "image": "images/gradient-lavender-blue.png",
+          "values": {
+              "id": "gradient-lavender-blue",
+              "name": "Gradient Lavender Blue",
+              "base": "hsla(7, 0%, 100%, 1)",
+              "staticBackground": "radial-gradient(at 91% 12%, hsla(211, 87%, 84%, 1) 0, transparent 50%), radial-gradient(at 9% 13%, hsla(185, 93%, 91%, 1) 0, transparent 50%), radial-gradient(at 91% 89%, hsla(185, 93%, 91%, 1) 0, transparent 50%), radial-gradient(at 9% 88%, hsla(239, 100%, 86%, 1) 0, transparent 50%), hsla(7, 0%, 100%, 1)",
+              "centerWash": "radial-gradient(at 50% 50%, hsla(199, 100%, 91%, 0.6) 0, transparent 64%)",
+              "primaryA": "radial-gradient(circle at 10% 88%, hsla(239, 100%, 78%, 0.86) 0, hsla(239, 100%, 88%, 0.54) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(211, 95%, 74%, 0.84) 0, hsla(211, 88%, 84%, 0.52) 24%, transparent 52%)",
+              "primaryB": "radial-gradient(circle at 11% 12%, hsla(211, 95%, 75%, 0.84) 0, hsla(211, 88%, 86%, 0.52) 24%, transparent 52%), radial-gradient(circle at 89% 88%, hsla(239, 100%, 79%, 0.84) 0, hsla(239, 100%, 88%, 0.52) 24%, transparent 52%)",
+              "secondaryA": "radial-gradient(circle at 10% 12%, hsla(185, 94%, 83%, 0.76) 0, hsla(185, 93%, 92%, 0.5) 24%, transparent 52%), radial-gradient(circle at 90% 88%, hsla(185, 94%, 84%, 0.68) 0, hsla(185, 93%, 93%, 0.46) 24%, transparent 52%)",
+              "secondaryB": "radial-gradient(circle at 10% 88%, hsla(185, 94%, 84%, 0.7) 0, hsla(185, 93%, 93%, 0.48) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(185, 94%, 83%, 0.72) 0, hsla(185, 93%, 92%, 0.5) 24%, transparent 52%)",
+              "softWash": "radial-gradient(circle at 52% 48%, hsla(211, 92%, 90%, 0.52) 0, transparent 42%), radial-gradient(circle at 50% 54%, hsla(185, 94%, 91%, 0.5) 0, transparent 48%)"
+          }
+      }
   ];
 
   const themeGrid = document.querySelector("#theme-grid");
@@ -400,7 +550,7 @@
     button.type = "button";
     button.dataset.theme = theme.id;
     button.innerHTML = `<span class="swatch"></span><span class="theme-name">${theme.name}</span><span class="theme-kind">${theme.kind}</span>`;
-    button.querySelector(".swatch").style.background = theme.values.static;
+    button.querySelector(".swatch").style.background = theme.values.staticBackground;
     button.addEventListener("click", () => setTheme(theme.id, true));
     themeGrid.append(button);
   });
@@ -409,11 +559,14 @@
     const theme = themes.find((item) => item.id === id) || themes[0];
     const values = theme.values;
     document.body.dataset.mode = theme.mode;
-    document.documentElement.style.setProperty("--theme-background", values.static);
+    document.documentElement.style.setProperty("--theme-background", values.staticBackground);
     document.documentElement.style.setProperty("--ambient-base", values.base);
-    document.documentElement.style.setProperty("--ambient-a", values.a);
-    document.documentElement.style.setProperty("--ambient-b", values.b);
-    document.documentElement.style.setProperty("--ambient-c", values.c);
+    document.documentElement.style.setProperty("--ambient-center-wash", values.centerWash);
+    document.documentElement.style.setProperty("--ambient-primary-diagonal-a", values.primaryA);
+    document.documentElement.style.setProperty("--ambient-primary-diagonal-b", values.primaryB);
+    document.documentElement.style.setProperty("--ambient-secondary-diagonal-a", values.secondaryA);
+    document.documentElement.style.setProperty("--ambient-secondary-diagonal-b", values.secondaryB);
+    document.documentElement.style.setProperty("--ambient-soft-wash", values.softWash);
     document.title = `${theme.name} ${theme.kind} - MS Forms CSS Themes`;
     themeTitle.textContent = `${theme.name} ${theme.kind}`;
     htmlLink.href = theme.file;

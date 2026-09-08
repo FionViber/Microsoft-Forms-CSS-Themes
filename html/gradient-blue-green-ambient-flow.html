@@ -24,75 +24,91 @@
 
   .ms-forms-ambient-flow {
     --theme-base: hsla(156, 0%, 100%, 1);
-    --gradient-a:
-      radial-gradient(at 12% 7%, hsla(156, 49%, 86%, 1) 0, transparent 50%),
-      radial-gradient(at 11% 87%, hsla(208, 97%, 81%, 1) 0, transparent 50%),
-      radial-gradient(at 80% 7%, hsla(181, 45%, 80%, 1) 0, transparent 50%),
-      radial-gradient(at 80% 90%, hsla(156, 49%, 86%, 1) 0, transparent 50%),
-      hsla(156, 0%, 100%, 1);
-    --gradient-b:
-      radial-gradient(at 15% 9%, hsla(156, 58%, 82%, 1) 0, transparent 52%),
-      radial-gradient(at 14% 84%, hsla(203, 100%, 76%, 1) 0, transparent 52%),
-      radial-gradient(at 76% 10%, hsla(181, 58%, 76%, 1) 0, transparent 52%),
-      radial-gradient(at 77% 86%, hsla(160, 58%, 82%, 1) 0, transparent 52%),
-      hsla(156, 0%, 100%, 1);
-    --gradient-c:
-      radial-gradient(at 9% 5%, hsla(158, 42%, 90%, 1) 0, transparent 54%),
-      radial-gradient(at 9% 91%, hsla(211, 96%, 84%, 1) 0, transparent 54%),
-      radial-gradient(at 84% 5%, hsla(184, 42%, 84%, 1) 0, transparent 54%),
-      radial-gradient(at 84% 92%, hsla(154, 44%, 90%, 1) 0, transparent 54%),
-      hsla(156, 0%, 100%, 1);
+    --center-wash: radial-gradient(at 50% 50%, hsla(181, 52%, 89%, 0.62) 0, transparent 64%);
+    --primary-diagonal-a: radial-gradient(circle at 10% 88%, hsla(208, 100%, 74%, 0.92) 0, hsla(208, 100%, 82%, 0.58) 22%, transparent 50%), radial-gradient(circle at 90% 12%, hsla(204, 100%, 76%, 0.88) 0, hsla(204, 100%, 84%, 0.5) 22%, transparent 50%);
+    --primary-diagonal-b: radial-gradient(circle at 11% 12%, hsla(208, 100%, 75%, 0.9) 0, hsla(208, 100%, 84%, 0.54) 23%, transparent 51%), radial-gradient(circle at 89% 88%, hsla(203, 100%, 74%, 0.9) 0, hsla(203, 100%, 83%, 0.52) 23%, transparent 51%);
+    --secondary-diagonal-a: radial-gradient(circle at 10% 12%, hsla(158, 66%, 84%, 0.82) 0, hsla(158, 60%, 90%, 0.56) 24%, transparent 52%), radial-gradient(circle at 90% 88%, hsla(181, 62%, 78%, 0.72) 0, hsla(181, 58%, 88%, 0.5) 24%, transparent 52%);
+    --secondary-diagonal-b: radial-gradient(circle at 10% 88%, hsla(160, 68%, 84%, 0.78) 0, hsla(160, 60%, 90%, 0.52) 24%, transparent 52%), radial-gradient(circle at 90% 12%, hsla(181, 64%, 78%, 0.7) 0, hsla(181, 56%, 88%, 0.48) 24%, transparent 52%);
+    --soft-wash: radial-gradient(circle at 52% 48%, hsla(184, 80%, 90%, 0.56) 0, transparent 42%), radial-gradient(circle at 50% 54%, hsla(156, 62%, 88%, 0.5) 0, transparent 48%);
     position: fixed;
     inset: 0;
     overflow: hidden;
-    background: var(--theme-base);
+    background: var(--center-wash), var(--theme-base);
   }
 
   .gradient-layer {
     position: absolute;
-    inset: -22vmax;
+    inset: 0;
     transform-origin: 50% 50%;
     will-change: opacity, transform;
   }
 
-  .layer-a {
-    background: var(--gradient-a);
-    animation: ambient-flow-a 60s ease-in-out infinite;
+  .ambient-primary-a {
+    background: var(--primary-diagonal-a);
+    opacity: 0.86;
+    transform: scale(1);
+    animation: ambient-primary-a 60s ease-in-out infinite;
   }
 
-  .layer-b {
-    background: var(--gradient-b);
-    opacity: 0;
-    filter: saturate(1.08) brightness(1.02);
-    animation: ambient-flow-b 60s ease-in-out infinite;
+  .ambient-primary-b {
+    background: var(--primary-diagonal-b);
+    opacity: 0.08;
+    transform: scale(1.03);
+    animation: ambient-primary-b 60s ease-in-out infinite;
   }
 
-  .layer-c {
-    background: var(--gradient-c);
-    opacity: 0;
-    filter: blur(18px) saturate(1.04) brightness(1.01);
-    animation: ambient-flow-c 60s ease-in-out infinite;
+  .ambient-secondary-a {
+    background: var(--secondary-diagonal-a);
+    opacity: 0.72;
+    transform: scale(1);
+    animation: ambient-secondary-a 60s ease-in-out infinite;
   }
 
-  @keyframes ambient-flow-a {
-    0% { opacity: 1; transform: translate3d(-6%, -4%, 0) scale(1.08) rotate(-4deg); }
-    33% { opacity: 0.92; transform: translate3d(5%, 3%, 0) scale(1.14) rotate(3deg); }
-    66% { opacity: 0.96; transform: translate3d(3%, -5%, 0) scale(1.1) rotate(6deg); }
-    100% { opacity: 1; transform: translate3d(-6%, -4%, 0) scale(1.08) rotate(-4deg); }
+  .ambient-secondary-b {
+    background: var(--secondary-diagonal-b);
+    opacity: 0.12;
+    transform: scale(1.03);
+    animation: ambient-secondary-b 60s ease-in-out infinite;
   }
 
-  @keyframes ambient-flow-b {
-    0% { opacity: 0.08; transform: translate3d(6%, 5%, 0) scale(1.12) rotate(3deg); }
-    35% { opacity: 0.52; transform: translate3d(-5%, 4%, 0) scale(1.2) rotate(-6deg); }
-    70% { opacity: 0.3; transform: translate3d(-2%, -6%, 0) scale(1.16) rotate(7deg); }
-    100% { opacity: 0.08; transform: translate3d(6%, 5%, 0) scale(1.12) rotate(3deg); }
+  .ambient-soft-wash {
+    background: var(--soft-wash);
+    filter: blur(16px) saturate(1.08);
+    opacity: 0.48;
+    transform: scale(1);
+    animation: ambient-soft-wash 60s ease-in-out infinite;
   }
 
-  @keyframes ambient-flow-c {
-    0% { opacity: 0.16; transform: translate3d(-4%, 7%, 0) scale(1.16) rotate(5deg); }
-    40% { opacity: 0.38; transform: translate3d(7%, -3%, 0) scale(1.24) rotate(-7deg); }
-    75% { opacity: 0.24; transform: translate3d(-7%, -2%, 0) scale(1.18) rotate(4deg); }
-    100% { opacity: 0.16; transform: translate3d(-4%, 7%, 0) scale(1.16) rotate(5deg); }
+  @keyframes ambient-primary-a {
+    0% { opacity: 0.86; transform: scale(1); }
+    50% { opacity: 0.08; transform: scale(1.03); }
+    100% { opacity: 0.86; transform: scale(1); }
+  }
+
+  @keyframes ambient-primary-b {
+    0% { opacity: 0.08; transform: scale(1.03); }
+    50% { opacity: 0.84; transform: scale(1); }
+    100% { opacity: 0.08; transform: scale(1.03); }
+  }
+
+  @keyframes ambient-secondary-a {
+    0% { opacity: 0.72; transform: scale(1); }
+    50% { opacity: 0.12; transform: scale(1.03); }
+    100% { opacity: 0.72; transform: scale(1); }
+  }
+
+  @keyframes ambient-secondary-b {
+    0% { opacity: 0.12; transform: scale(1.03); }
+    50% { opacity: 0.68; transform: scale(1); }
+    100% { opacity: 0.12; transform: scale(1.03); }
+  }
+
+  @keyframes ambient-soft-wash {
+    0% { opacity: 0.48; transform: scale(1); }
+    25% { opacity: 0.64; transform: scale(1.03); }
+    50% { opacity: 0.5; transform: scale(1.01); }
+    75% { opacity: 0.64; transform: scale(1.03); }
+    100% { opacity: 0.48; transform: scale(1); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -104,9 +120,11 @@
 </head>
 <body>
 <div class="ms-forms-ambient-flow" aria-hidden="true">
-  <span class="gradient-layer layer-a"></span>
-  <span class="gradient-layer layer-b"></span>
-  <span class="gradient-layer layer-c"></span>
+  <span class="gradient-layer ambient-soft-wash"></span>
+  <span class="gradient-layer ambient-secondary-a"></span>
+  <span class="gradient-layer ambient-secondary-b"></span>
+  <span class="gradient-layer ambient-primary-a"></span>
+  <span class="gradient-layer ambient-primary-b"></span>
 </div>
 </body>
 </html>
