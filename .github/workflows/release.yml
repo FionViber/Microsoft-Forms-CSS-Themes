@@ -22,10 +22,11 @@ jobs:
           package_root="MS-Forms-CSS-Themes"
           version="${GITHUB_REF_NAME:-manual}"
           mkdir -p "release/${package_root}"
-          cp README.md "release/${package_root}/"
+          cp README*.md "release/${package_root}/"
           cp index.html "release/${package_root}/"
           cp -R html "release/${package_root}/"
           cp -R images "release/${package_root}/"
+          cp -R screenshots "release/${package_root}/"
           cd release
           zip -r "${package_root}-${version}.zip" "${package_root}"
 
