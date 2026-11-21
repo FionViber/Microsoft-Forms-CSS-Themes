@@ -101,8 +101,8 @@
 
   .picker-toggle {
     position: fixed;
-    bottom: 20px;
-    left: 50%;
+    top: 20px;
+    right: 20px;
     z-index: 3;
     display: inline-flex;
     align-items: center;
@@ -111,17 +111,32 @@
     min-height: 44px;
     padding: 0 18px;
     border: 1px solid rgba(31, 35, 40, 0.14);
-    border-radius: 999px;
+    border-radius: 0;
     color: #1f2328;
     background: rgba(255, 255, 255, 0.78);
     box-shadow: 0 14px 38px rgba(31, 35, 40, 0.16);
     backdrop-filter: blur(18px);
-    transform: translateX(-50%);
+    transform: none;
     font: inherit;
     font-size: 14px;
     font-weight: 650;
     letter-spacing: 0;
     cursor: pointer;
+  }
+
+  .theme-context {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 3;
+    max-width: calc(100% - 190px);
+    padding: 10px 14px;
+    border: 1px solid rgba(31, 35, 40, 0.18);
+    color: #1f2328;
+    background: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+    font-weight: 650;
+    backdrop-filter: blur(18px);
   }
 
   .picker-toggle:hover,
@@ -133,7 +148,8 @@
 
   .toolbar {
     position: fixed;
-    bottom: 76px;
+    top: 76px;
+    bottom: auto;
     left: 50%;
     z-index: 2;
     display: grid;
@@ -340,8 +356,16 @@
     }
 
     .picker-toggle {
-      bottom: 14px;
+      top: 12px;
       max-width: calc(100% - 24px);
+    }
+
+    .theme-context {
+      top: 12px;
+      left: 12px;
+      max-width: calc(100% - 140px);
+      padding: 8px 10px;
+      font-size: 12px;
     }
   }
 
@@ -360,6 +384,7 @@
   <span class="gradient-layer ambient-primary-a"></span>
   <span class="gradient-layer ambient-primary-b"></span>
 </div>
+<div class="theme-context" aria-live="polite"><span id="theme-context-name">Gradient Blue-Green Static</span></div>
 <button class="picker-toggle" id="picker-toggle" type="button" aria-expanded="false" aria-controls="theme-panel">Themes</button>
 <main class="toolbar" id="theme-panel" aria-hidden="true">
   <section class="title-block" aria-live="polite">
@@ -569,6 +594,7 @@
     document.documentElement.style.setProperty("--ambient-soft-wash", values.softWash);
     document.title = `${theme.name} ${theme.kind} - MS Forms CSS Themes`;
     themeTitle.textContent = `${theme.name} ${theme.kind}`;
+    document.querySelector("#theme-context-name").textContent = `${theme.name} ${theme.kind}`;
     htmlLink.href = theme.file;
     htmlLink.textContent = theme.mode === "dynamic" ? "Animated HTML" : "Static HTML";
     pngLink.href = theme.image;
