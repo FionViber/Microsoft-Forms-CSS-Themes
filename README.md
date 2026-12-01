@@ -7,7 +7,7 @@ CSS-parameter recreations of four Microsoft Forms background themes.
 The static files recreate the observed CSS gradient parameters. The animated files add same-palette CSS-only Ambient Flow backgrounds with stronger diagonal color movement.
 
 Live page:
-https://fionviber.github.io/Microsoft-Forms-CSS-Themes/
+https://forms-css-themes.pages.dev/
 
 ## Screenshots
 
