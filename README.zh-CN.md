@@ -7,7 +7,7 @@
 静态文件复刻了观察到的 CSS 渐变参数。动态文件加入了同色系的 CSS-only Ambient Flow 背景，并使用更明显的对角线色彩流动。
 
 在线页面：
-https://fionviber.github.io/Microsoft-Forms-CSS-Themes/
+https://forms-css-themes.pages.dev/
 
 ## 截图
 
